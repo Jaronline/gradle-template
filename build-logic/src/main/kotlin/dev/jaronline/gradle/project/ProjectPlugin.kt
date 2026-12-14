@@ -1,6 +1,8 @@
-package dev.jaronline.gradle
+package dev.jaronline.gradle.project
 
 import com.diffplug.spotless.changelog.gradle.ChangelogExtension
+import dev.jaronline.gradle.build.BuildPropertiesExtension
+import dev.jaronline.gradle.build.BuildPropertiesPlugin
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
