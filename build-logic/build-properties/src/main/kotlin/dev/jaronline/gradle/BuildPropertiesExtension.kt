@@ -16,7 +16,6 @@ abstract class BuildPropertiesExtension(private val project: Project) {
     val sonar = gradlePropertiesPrefixedBy("sonar.")
 
 	val javaVersion = versionLookup("java")
-    val pitestJunit5Version = versionLookup("pitest.junit5")
 
     fun gradlePropertiesPrefixedBy(propertyNamePrefix: String): Provider<Map<String, String>> {
         return project.providers.gradlePropertiesPrefixedBy(propertyNamePrefix)
