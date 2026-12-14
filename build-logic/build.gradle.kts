@@ -3,10 +3,22 @@ plugins {
 }
 
 repositories {
+	exclusiveContent {
+		forRepository { maven("https://maven.blamejared.com/") }
+		filter {
+			includeGroup("net.mezzdev.java-formatting")
+			includeModule("net.mezzdev.gradle", "JavaFormatting")
+		}
+	}
+	mavenCentral()
 	gradlePluginPortal()
+	maven("https://maven.jaronline.dev/releases") {
+		name = "jaronline"
+	}
 }
 
 dependencies {
+	implementation(libs.jaronline.build.logic)
 	implementation(libs.plugin.changelog)
 	implementation(libs.plugin.spotless.changelog)
 }
