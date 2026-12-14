@@ -8,7 +8,6 @@ repositories {
 
 dependencies {
 	implementation(project(":build-properties"))
-	implementation(libs.plugin.pitest)
 }
 
 gradlePlugin {
@@ -16,10 +15,6 @@ gradlePlugin {
 		register("test") {
 			id = "dev.jaronline.test"
 			implementationClass = "dev.jaronline.gradle.test.TestPlugin"
-		}
-		register("mockito") {
-			id = "dev.jaronline.test.mockito"
-			implementationClass = "dev.jaronline.gradle.test.MockitoPlugin"
 		}
 	}
 }
