@@ -1,7 +1,9 @@
+import dev.jaronline.gradle.formatting.baseJaronlineRules
+
 plugins {
 	id("dev.jaronline.project")
 	id("dev.jaronline.test")
-	alias(libs.plugins.java.formatting)
+	alias(libs.plugins.jaronline.formatting)
 	alias(libs.plugins.sonar)
 }
 
@@ -19,19 +21,21 @@ spotless {
 	kotlinGradle {
 		target(
 			"*.gradle.kts",
-			"buildSrc/*.gradle.kts",
-			"buildSrc/*/*.gradle.kts",
+			"build-logic/*.gradle.kts",
 			// Remove this line if you don't have any subprojects
 			*subprojects.map { "${it.projectDir.name}/*.gradle.kts" }.toTypedArray(),
 		)
-		ktlint()
-		leadingSpacesToTabs()
-		endWithNewline()
+		baseJaronlineRules()
+	}
+
+	kotlin {
+		target("*/src/*/kotlin/**/*.kt")
+		baseJaronlineRules()
 	}
 }
 
 javaFormatting {
-	target("*/src/*/java/dev/jaronline/**/*.java")
+	target("*/src/*/java/**/*.java")
 	all()
 }
 
