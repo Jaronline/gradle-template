@@ -45,19 +45,6 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Check Assemble Result
-        uses: Jaronline/.github/actions/check-job-or-step-result@main
+      - uses: Jaronline/.github/actions/check-workflow-results@main
         with:
-          result: ${{ needs.assemble.result }}
-      - name: Check Check Result
-        uses: Jaronline/.github/actions/check-job-or-step-result@main
-        with:
-          result: ${{ needs.check.result }}
-      - name: Check Check Result
-        uses: Jaronline/.github/actions/check-job-or-step-result@main
-        with:
-          result: ${{ needs.test.result }}
-      - name: Check GH Check Result
-        uses: Jaronline/.github/actions/check-job-or-step-result@main
-        with:
-          result: ${{ needs.verify-lockfile.result }}
+          results: ${{ toJSON(needs.*.result) }}
