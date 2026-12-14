@@ -1,4 +1,4 @@
-package dev.jaronline.gradle
+package dev.jaronline.gradle.build
 
 import org.gradle.api.Project
 import org.gradle.api.artifacts.MinimalExternalModuleDependency
