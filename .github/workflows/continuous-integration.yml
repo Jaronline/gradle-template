@@ -9,65 +9,25 @@ on:
 permissions:
   contents: read
 
-env:
-  JAVA_DISTRIBUTION: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
-  JAVA_VERSION: ${{ vars.JAVA_VERSION || 25 }}
-
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-      - name: Setup Java
-        uses: actions/setup-java@v6.1.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
-      - name: Build
-        run: |
-          chmod +x gradlew
-          ./gradlew build -x check test
+  assemble:
+    uses: Jaronline/.github/.github/workflows/reusable-gradle-assemble.yml@main
+    with:
+      java-version: ${{ vars.JAVA_VERSION || 25 }}
+      java-distribution: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
 
   check:
-    name: Check
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-      - name: Setup Java
-        uses: actions/setup-java@v6.1.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
-      - name: Check
-        run: |
-          chmod +x gradlew
-          ./gradlew check
+    uses: Jaronline/.github/.github/workflows/reusable-gradle-check.yml@main
+    with:
+      java-version: ${{ vars.JAVA_VERSION || 25 }}
+      java-distribution: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
+      fetch-depth: 0
 
   test:
-    name: Test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-      - name: Setup Java
-        uses: actions/setup-java@v6.1.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
-      - name: Check
-        run: |
-          chmod +x gradlew
-          ./gradlew test
+    uses: Jaronline/.github/.github/workflows/reusable-gradle-test.yml@main
+    with:
+      java-version: ${{ vars.JAVA_VERSION || 25 }}
+      java-distribution: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
 
   verify-lockfile:
     name: Verify GitHub lockfile
@@ -78,17 +38,17 @@ jobs:
   summary:
     name: CI Summary
     needs:
-      - build
+      - assemble
       - check
       - test
       - verify-lockfile
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Check Build Result
+      - name: Check Assemble Result
         uses: Jaronline/.github/actions/check-job-or-step-result@main
         with:
-          result: ${{ needs.build.result }}
+          result: ${{ needs.assemble.result }}
       - name: Check Check Result
         uses: Jaronline/.github/actions/check-job-or-step-result@main
         with:
