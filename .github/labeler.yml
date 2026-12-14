@@ -3,11 +3,11 @@ root:
       - any-glob-to-any-file:
           - build.gradle.kts
           - settings.gradle.kts
-buildSrc:
+build-logic:
   - changed-files:
       - any-glob-to-any-file:
-          - buildSrc/*
-          - buildSrc/**/*
+          - build-logic/*
+          - build-logic/**/*
 gradlew:
   - changed-files:
       - any-glob-to-any-file:

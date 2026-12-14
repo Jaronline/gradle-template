@@ -1,5 +1,5 @@
 plugins {
-	`kotlin-dsl` apply false
+	`kotlin-dsl`
 }
 
 repositories {
