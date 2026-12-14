@@ -45,10 +45,10 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Check Build Result
+      - name: Check Assemble Result
         uses: Jaronline/.github/actions/check-job-or-step-result@main
         with:
-          result: ${{ needs.build.result }}
+          result: ${{ needs.assemble.result }}
       - name: Check Check Result
         uses: Jaronline/.github/actions/check-job-or-step-result@main
         with:
