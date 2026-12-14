@@ -3,7 +3,7 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/continuous-integration.yml':
+    '.github/workflows/ci.yml':
         - 'jaronline/.github@main'
     '.github/workflows/issue-triage.yml':
         - 'github/issue-labeler@v3.5'
@@ -43,7 +43,7 @@ dependencies:
         repo_id: 743626948
     'jaronline/.github@main':
         ref: 'main'
-        commit: 'sha1-3e223616de3238cb5fcbcffa93d8306bd5529295'
+        commit: 'sha1-9256f2931fac10bbfba4260eeb96c74361312d68'
         owner_id: 102665500
         repo_id: 479295239
     'jaronline/actions@main':
