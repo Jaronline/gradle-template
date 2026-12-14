@@ -2,6 +2,15 @@ plugins {
 	id("dev.jaronline.project")
 	id("dev.jaronline.test")
 	alias(libs.plugins.java.formatting)
+	alias(libs.plugins.sonar)
+}
+
+sonar {
+	properties {
+		for ((key, value) in buildProperties.sonar.get().toMap()) {
+			property(key, value)
+		}
+	}
 }
 
 spotless {

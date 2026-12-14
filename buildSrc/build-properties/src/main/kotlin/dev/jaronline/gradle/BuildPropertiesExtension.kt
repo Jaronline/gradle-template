@@ -13,8 +13,14 @@ abstract class BuildPropertiesExtension(private val project: Project) {
 	val groupId = gradleProperty("group_id")
 	val githubUrl = gradleProperty("github_url")
 
+    val sonar = gradlePropertiesPrefixedBy("sonar.")
+
 	val javaVersion = versionLookup("java")
     val pitestJunit5Version = versionLookup("pitest.junit5")
+
+    fun gradlePropertiesPrefixedBy(propertyNamePrefix: String): Provider<Map<String, String>> {
+        return project.providers.gradlePropertiesPrefixedBy(propertyNamePrefix)
+    }
 
 	fun gradleProperty(propertyName: String): Provider<String> {
 		return project.providers.gradleProperty(propertyName)
