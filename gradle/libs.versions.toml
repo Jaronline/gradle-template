@@ -15,6 +15,7 @@ plugin-spotless-changelog = "3.1.2"
 plugin-dokka = "2.2.0"
 plugin-pitest = "1.19.0"
 plugin-spotless = "8.10.4"
+plugin-sonar = "7.6.0.18749"
 
 [libraries]
 # Testing
@@ -39,5 +40,6 @@ plugin-spotless = { group = "com.diffplug.spotless", name = "com.diffplug.spotle
 plugin-pitest-aggregator = { group = "info.solidsoft.pitest.aggregator", name = "info.solidsoft.pitest.aggregator.gradle.plugin", version.ref = "plugin-pitest" }
 
 [plugins]
+sonar = { id = "org.sonarqube", version.ref = "plugin-sonar" }
 # https://maven.blamejared.com/net/mezzdev/java-formatting/net.mezzdev.java-formatting.gradle.plugin/maven-metadata.xml
 java-formatting = { id = "net.mezzdev.java-formatting", version.ref = "plugin-java-formatting" }

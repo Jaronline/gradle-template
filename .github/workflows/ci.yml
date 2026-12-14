@@ -29,6 +29,16 @@ jobs:
       java-version: ${{ vars.JAVA_VERSION || 25 }}
       java-distribution: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
 
+  sonar:
+    uses: Jaronline/.github/.github/workflows/reusable-gradle-sonar.yml@main
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      java-version: ${{ vars.JAVA_VERSION || 25 }}
+      java-distribution: ${{ vars.JAVA_DISTRIBUTION || 'temurin' }}
+      coverage-report-tasks: ''
+
   verify-lockfile:
     name: Verify GitHub lockfile
     uses: Jaronline/.github/.github/workflows/reusable-verify-lockfile.yml@main
@@ -41,6 +51,7 @@ jobs:
       - assemble
       - check
       - test
+      - sonar
       - verify-lockfile
     if: always()
     runs-on: ubuntu-latest
