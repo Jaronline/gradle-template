@@ -1,13 +1,23 @@
 import dev.jaronline.gradle.formatting.baseJaronlineRules
+import dev.jaronline.gradle.project.changelog.defaultReleaseNotesFile
+import dev.jaronline.gradle.project.changelog.monorepoVersionPrefix
+import dev.jaronline.gradle.project.changelog.semverIntroduction
 import dev.jaronline.gradle.test.defaultTestLogging
 import dev.jaronline.gradle.test.junitJupiter
 import dev.jaronline.gradle.test.junitPlatform
 
 plugins {
 	id("dev.jaronline.project")
+	alias(libs.plugins.jaronline.changelog)
 	alias(libs.plugins.jaronline.formatting)
 	alias(libs.plugins.sonar)
 }
+
+if (buildProperties.projectVersion.isPresent) {
+	spotlessChangelog.forceNextVersion(buildProperties.projectVersion.get())
+}
+
+version = spotlessChangelog.versionNext
 
 sonar {
 	properties {
@@ -54,4 +64,11 @@ repositories {
 tasks.test {
 	useJUnitPlatform()
 	defaultTestLogging()
+}
+
+changelog {
+	monorepoVersionPrefix(project)
+	semverIntroduction()
+	defaultReleaseNotesFile()
+	repositoryUrl.set(buildProperties.githubUrl)
 }

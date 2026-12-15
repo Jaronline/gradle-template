@@ -8,24 +8,27 @@ import org.gradle.api.provider.Provider
 import org.gradle.api.provider.ProviderFactory
 import javax.inject.Inject
 
-abstract class BuildPropertiesExtension @Inject constructor(
-    private val providers: ProviderFactory,
-    versionCatalogs: VersionCatalogsExtension,
-) : BaseBuildPropertiesExtension(providers, versionCatalogs) {
-    val libs = findVersionCatalog("libs")
+abstract class BuildPropertiesExtension
+	@Inject
+	constructor(
+		private val providers: ProviderFactory,
+		versionCatalogs: VersionCatalogsExtension,
+	) : BaseBuildPropertiesExtension(providers, versionCatalogs) {
+		val libs = findVersionCatalog("libs")
 
-	val groupId = gradleProperty("group_id")
-	val githubUrl = gradleProperty("github_url")
+		val groupId = gradleProperty("group_id")
+		val githubUrl = gradleProperty("github_url")
 
-    val sonar = gradlePropertiesPrefixedBy("sonar.")
+		val projectVersion = gradleProperty("version")
 
-	val javaVersion = versionLookup("java")
+		val sonar = gradlePropertiesPrefixedBy("sonar.")
 
-    fun gradlePropertiesPrefixedBy(propertyNamePrefix: String): Provider<Map<String, String>> {
-        return providers.gradlePropertiesPrefixedBy(propertyNamePrefix)
-    }
+		val javaVersion = versionLookup("java")
 
-    fun versionLookup(id: String): GeoVersionConstraint = versionLookup(libs, id)
+		fun gradlePropertiesPrefixedBy(propertyNamePrefix: String): Provider<Map<String, String>> =
+			providers.gradlePropertiesPrefixedBy(propertyNamePrefix)
 
-    fun libraryLookup(id: String): Provider<MinimalExternalModuleDependency> = libraryLookup(libs, id)
-}
+		fun versionLookup(id: String): GeoVersionConstraint = versionLookup(libs, id)
+
+		fun libraryLookup(id: String): Provider<MinimalExternalModuleDependency> = libraryLookup(libs, id)
+	}

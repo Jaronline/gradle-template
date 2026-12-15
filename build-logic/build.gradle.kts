@@ -19,8 +19,6 @@ repositories {
 
 dependencies {
 	implementation(libs.jaronline.build.logic)
-	implementation(libs.plugin.changelog)
-	implementation(libs.plugin.spotless.changelog)
 }
 
 gradlePlugin {
@@ -28,10 +26,6 @@ gradlePlugin {
 		register("buildProperties") {
 			id = "dev.jaronline.build-properties"
 			implementationClass = "dev.jaronline.gradle.build.BuildPropertiesPlugin"
-		}
-		register("changelog") {
-			id = "dev.jaronline.changelog"
-			implementationClass = "dev.jaronline.gradle.project.ChangelogPlugin"
 		}
 		register("project") {
 			id = "dev.jaronline.project"
