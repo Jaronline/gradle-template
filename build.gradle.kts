@@ -1,8 +1,10 @@
 import dev.jaronline.gradle.formatting.baseJaronlineRules
+import dev.jaronline.gradle.test.defaultTestLogging
+import dev.jaronline.gradle.test.junitJupiter
+import dev.jaronline.gradle.test.junitPlatform
 
 plugins {
 	id("dev.jaronline.project")
-	id("dev.jaronline.test")
 	alias(libs.plugins.jaronline.formatting)
 	alias(libs.plugins.sonar)
 }
@@ -39,6 +41,17 @@ javaFormatting {
 	all()
 }
 
+dependencies {
+	testImplementation(junitJupiter("api", libs.versions.junit.get()))
+	testRuntimeOnly(junitJupiter("engine"))
+	testRuntimeOnly(junitPlatform("launcher"))
+}
+
 repositories {
 	mavenCentral()
+}
+
+tasks.test {
+	useJUnitPlatform()
+	defaultTestLogging()
 }
