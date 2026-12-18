@@ -27,10 +27,6 @@ gradlePlugin {
 			id = "dev.jaronline.build-properties"
 			implementationClass = "dev.jaronline.gradle.build.BuildPropertiesPlugin"
 		}
-		register("project") {
-			id = "dev.jaronline.project"
-			implementationClass = "dev.jaronline.gradle.project.ProjectPlugin"
-		}
 	}
 }
 
