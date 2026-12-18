@@ -64,6 +64,10 @@ repositories {
 	mavenCentral()
 }
 
+dependencyLocking {
+	lockAllConfigurations()
+}
+
 tasks.test {
 	useJUnitPlatform()
 	defaultTestLogging()
