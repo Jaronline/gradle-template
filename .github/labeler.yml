@@ -1,8 +1,10 @@
 root:
   - changed-files:
       - any-glob-to-any-file:
-          - build.gradle.kts
-          - settings.gradle.kts
+          - '*.gradle.kts'
+          - '*.lockfile'
+          - src/*
+          - src/**/*
 build-logic:
   - changed-files:
       - any-glob-to-any-file:
